@@ -441,4 +441,101 @@
                 <p style="font-size: 0.95rem;">Which type of social media content makes you compare yourself to others most often?</p>
                 <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
                     <label class="checklist-item" style="background: var(--bg-card);" onclick="showIntroReflection('Filters, lighting, and posing create unrealistic standards. Real beauty includes natural, unedited moments.')"><input type="radio" name="intro-trigger" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>Appearance, beauty, or body image</span></label>
+                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showIntroReflection('Everyone moves at their own pace. Behind every success post are unseen hours of effort and setbacks.')"><input type="radio" name="intro-trigger" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>Career, education, or achievements</span></label>
+                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showIntroReflection('Travel and lifestyle posts capture brief highlights—not daily routines, stress, or financial realities.')"><input type="radio" name="intro-trigger" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>Travel, lifestyle, or relationships</span></label>
+                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showIntroReflection('Algorithms amplify popularity metrics, but likes and follower counts do not measure personal worth.')"><input type="radio" name="intro-trigger" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>Likes, followers, and popularity</span></label>
+                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showIntroReflection('Recognizing your unique triggers is the very first step toward mindful scrolling.')"><input type="radio" name="intro-trigger" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>Other types of content</span></label>
+                </div>
+                <div id="intro-reflection-box" style="display: none; background: var(--primary-light); color: var(--primary-dark); padding: 15px 18px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; border-left: 4px solid var(--primary);"></div>
+            </div>
+
+            <div class="card-footer">
+                <button class="btn-secondary" onclick="goToSection('home')">← Back to Home</button>
+                <button class="btn-primary" onclick="goToSection('task')">Next: Task →</button>
+            </div>
+        </section>
+
+        <section id="task" class="section-card">
+            <span class="tag">📋 Task • Your Mission</span>
+            <h1>Design Your Personal Social Media Reset Plan</h1>
+            <p>Your mission in this WebQuest is to investigate how social comparison affects your daily mood and create a practical, evidence-based strategy to regain control over your digital environment.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 24px 0;">
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 20px;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">PART 1</span>
+                    <h3>Audit Your Feed</h3>
+                    <p style="font-size: 0.92rem; margin: 0;">Track your emotional reactions during 3 days of scrolling and identify at least 3 specific comparison triggers.</p>
+                </div>
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 20px;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">PART 2</span>
+                    <h3>Curate & Reframe</h3>
+                    <p style="font-size: 0.92rem; margin: 0;">Mute or unfollow accounts that lower your self-esteem and replace them with educational or inspiring communities.</p>
+                </div>
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 20px;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">PART 3</span>
+                    <h3>Build a 7-Day Action Plan</h3>
+                    <p style="font-size: 0.92rem; margin: 0;">Write down concrete daily habits (time limits, screen-free hours, and cognitive reframing rules).</p>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-top: 20px;">
+                <h3>Interactive Task Checklist</h3>
+                <p style="font-size: 0.92rem;">Check off each step as you prepare your project:</p>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <label class="checklist-item"><input type="checkbox" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>I understand the difference between upward and downward social comparison.</span></label>
+                    <label class="checklist-item"><input type="checkbox" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>I have identified my personal emotional triggers on social platforms.</span></label>
+                    <label class="checklist-item"><input type="checkbox" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>I am ready to draft my 7-Day Digital Detox & Reset Plan.</span></label>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button class="btn-secondary" onclick="goToSection('intro')">← Back to Introduction</button>
+                <button class="btn-primary" onclick="goToSection('process')">Next: Process →</button>
+            </div>
+        </section>
+
+        <section id="process" class="section-card">
+            <span class="tag">🧭 Process • Your Journey to a Healthier Feed</span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: center; background: var(--accent-bg); color: var(--accent-text); border-radius: 18px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border);">
+                <div>
+                    <p style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 6px;">Your Personal Journey</p>
+                    <h1>Small steps. A healthier mindset.</h1>
+                    <p style="color: var(--accent-muted); font-size: 0.98rem; margin: 0;">There is no need to change everything overnight. This journey helps you understand your social media habits and make small, meaningful changes at your own pace.</p>
+                </div>
+                <img src="https://unsplash.com" alt="Mindful workspace" style="width: 100%; height: 210px; object-fit: cover; border-radius: 14px;">
+            </div>
+
+            <div style="background: var(--bg-main); border-left: 4px solid var(--primary); padding: 16px 20px; border-radius: 0 12px 12px 0; margin-bottom: 28px;">
+                <p style="margin-bottom: 6px; font-weight: 600; color: var(--primary-dark);">“Change begins with awareness. Discover your habits, understand your triggers, and learn to respond to social media in a healthier way.”</p>
+                <span style="background: var(--primary-light); color: var(--primary-dark); padding: 3px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700;">Bloom's Taxonomy: Analyze</span>
+            </div>
+
+            <h2>The Four Stages of the Process</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px;">
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 18px;">
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">STAGE 1</span>
+                    <h3>🔍 Discover</h3>
+                    <p style="font-size: 0.88rem; margin: 0;">Become aware of your habits. Notice when, why, and how often you use social media.</p>
+                </div>
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 18px;">
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">STAGE 2</span>
+                    <h3>💭 Reflect</h3>
+                    <p style="font-size: 0.88rem; margin: 0;">Understand your comparison triggers and explore which posts influence your emotions.</p>
+                </div>
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 18px;">
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">STAGE 3</span>
+                    <h3>🔄 Reset</h3>
+                    <p style="font-size: 0.88rem; margin: 0;">Practice healthier responses and create a more supportive feed.</p>
+                </div>
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 18px;">
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">STAGE 4</span>
+                    <h3>🌱 Grow</h3>
+                    <p style="font-size: 0.88rem; margin: 0;">Evaluate your progress and build habits that support your well-being.</p>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 18px; padding: 24px;">
+                <h3>Where are you in your journey?</h3>
+                <p style="font-size: 0.94rem;">Choose the statement that best describes your experience:</p>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
 
