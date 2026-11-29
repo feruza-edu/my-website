@@ -318,3 +318,127 @@
         }
         footer {
             text-align: center;
+                        padding: 24px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card);
+            margin-top: auto;
+        }
+        @media (max-width: 650px) {
+            .section-card { padding: 24px; }
+            h1 { font-size: 1.65rem; }
+            .header-top { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo"><span class="logo-badge">📜</span><span>The Comparison Detox Lab</span></div>
+            <div class="controls">
+                <div class="progress-wrapper">
+                    <span>Progress: <span id="progress-text">13%</span></span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+                </div>
+                <button class="theme-btn" id="theme-toggle" title="Switch theme">🌙</button>
+            </div>
+        </div>
+        <nav id="main-nav">
+            <button class="nav-btn active" data-target="home">Home</button>
+            <button class="nav-btn" data-target="intro">Introduction</button>
+            <button class="nav-btn" data-target="task">Task</button>
+            <button class="nav-btn" data-target="process">Process</button>
+            <button class="nav-btn" data-target="resources">Resources</button>
+            <button class="nav-btn" data-target="evaluation">Evaluation</button>
+            <button class="nav-btn" data-target="conclusion">Conclusion</button>
+            <button class="nav-btn" data-target="teacher">Teacher Page</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="section-card active">
+            <span class="tag">📜 Welcome to the Lab</span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: center; margin-bottom: 28px;">
+                <div>
+                    <h1>You feel behind when you see other people’s achievements.</h1>
+                    <p style="font-size: 1.06rem;">You wonder why your everyday life doesn't look as curated or exciting as theirs.</p>
+                    <div style="background: var(--primary-light); border-left: 4px solid var(--primary); padding: 14px 18px; border-radius: 0 12px 12px 0; font-weight: 600; color: var(--primary-dark); margin-bottom: 22px;">
+                        “You’re not alone. And you can change the way you experience social media.”
+                    </div>
+                    <button class="btn-primary" onclick="goToSection('intro')">Start the WebQuest →</button>
+                </div>
+                <div>
+                    <img src="https://unsplash.com"
+                         alt="Digital habits and mindful reflection"
+                         style="width: 100%; height: 280px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 25px rgba(74, 52, 36, 0.12);">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px;">
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 20px;">
+                    <h3>🔍 Understand</h3>
+                    <p style="font-size: 0.92rem; margin: 0;">Learn how social media algorithms and curated feeds trigger upward social comparison.</p>
+                </div>
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 20px;">
+                    <h3>🧭 Practice</h3>
+                    <p style="font-size: 0.92rem; margin: 0;">Complete guided reflection exercises to build healthier digital boundaries.</p>
+                </div>
+                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 20px;">
+                    <h3>📋 Reset</h3>
+                    <p style="font-size: 0.92rem; margin: 0;">Design a personalized 7-day social media reset plan tailored to your goals.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="intro" class="section-card">
+            <span class="tag">📖 Introduction</span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: center; margin-bottom: 36px;">
+                <div>
+                    <p style="font-size: 0.82rem; font-weight: 700; letter-spacing: 0.8px; color: var(--primary); text-transform: uppercase; margin-bottom: 8px;">Welcome to The Comparison Detox Lab</p>
+                    <h1>Why do we compare ourselves to others?</h1>
+                    <p>Have you ever scrolled through social media and started feeling that everyone else is more successful, attractive, or happier than you?</p>
+                    <p>You're not alone. Let's explore why this happens and how you can develop a healthier relationship with social media.</p>
+                    <button class="btn-primary" onclick="document.getElementById('highlight-reel-section').scrollIntoView({behavior: 'smooth'})">Explore the Comparison Cycle ↓</button>
+                </div>
+                <div>
+                    <img src="https://unsplash.com" alt="Student reflecting on social media" style="width: 100%; height: 270px; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 24px rgba(74, 52, 36, 0.1);">
+                </div>
+            </div>
+
+            <div id="highlight-reel-section" style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 32px;">
+                <h2>The Problem — “The Highlight Reel Effect”</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                    <div style="position: relative;">
+                        <img src="https://unsplash.com" alt="Curated vacation highlight" style="width: 100%; height: 195px; object-fit: cover; border-radius: 14px;">
+                        <span style="position: absolute; bottom: 10px; left: 10px; background: rgba(43, 35, 29, 0.82); color: #fffdf9; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">✨ What we see online</span>
+                    </div>
+                    <div style="position: relative;">
+                        <img src="https://unsplash.com" alt="Behind the scenes everyday reality" style="width: 100%; height: 195px; object-fit: cover; border-radius: 14px;">
+                        <span style="position: absolute; bottom: 10px; left: 10px; background: rgba(43, 35, 29, 0.82); color: #fffdf9; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">📚 Behind the scenes</span>
+                    </div>
+                </div>
+                <p>Social media allows us to share important moments, achievements, and experiences. However, we often see only the most attractive or successful parts of other people's lives.</p>
+                <p>When we compare these carefully selected moments with our everyday experiences, we may begin to feel that our own lives are not good enough.</p>
+                <div style="background: var(--primary-light); border-left: 4px solid var(--primary); padding: 14px 18px; border-radius: 0 12px 12px 0; font-weight: 600; color: var(--primary-dark);">
+                    💡 Remember: You are comparing your everyday life to someone else's highlight reel.
+                </div>
+            </div>
+
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; margin-bottom: 32px;">
+                <h3 style="color: var(--primary-dark);">🎯 What will you learn?</h3>
+                <p style="font-size: 0.95rem;">By the end of this introduction, you will be able to:</p>
+                <ol style="padding-left: 22px; color: var(--text-main); font-weight: 500; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+                    <li><strong>Identify</strong> common social media comparison triggers.</li>
+                    <li><strong>Explain</strong> how idealized online content can influence self-perception.</li>
+                    <li><strong>Analyze</strong> how social media posts may affect your thoughts and emotions.</li>
+                </ol>
+                <span style="display: inline-block; background: var(--primary-light); color: var(--primary-dark); padding: 5px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;">Bloom's Taxonomy: Remember, Understand, Analyze</span>
+            </div>
+
+            <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 18px; padding: 26px;">
+                <h3>Let's reflect on your experience</h3>
+                <p style="font-size: 0.95rem;">Which type of social media content makes you compare yourself to others most often?</p>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showIntroReflection('Filters, lighting, and posing create unrealistic standards. Real beauty includes natural, unedited moments.')"><input type="radio" name="intro-trigger" style="accent-color: var(--primary); width: 18px; height: 18px; margin-top: 3px;"><span>Appearance, beauty, or body image</span></label>
+
