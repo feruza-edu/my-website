@@ -4,219 +4,317 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Comparison Detox Lab — WebQuest</title>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #f0f7f4;
-            --bg-card: #ffffff;
-            --primary: #2d8a68;
-            --primary-light: #e1f2eb;
-            --primary-dark: #1f634a;
-            --lavender-bg: #f3effb;
-            --lavender-text: #2b233d;
-            --lavender-muted: #4a415e;
-            --text-main: #1e2d28;
-            --text-muted: #5c726b;
-            --border: #d8ebe3;
-            --shadow: 0 10px 30px rgba(45, 138, 104, 0.08);
+            --bg-main: #f6f1ea;
+            --bg-card: #fffdf9;
+            --primary: #8b5a3c;
+            --primary-light: #efe5dc;
+            --primary-dark: #633d26;
+            --accent-bg: #f1e9df;
+            --accent-text: #2c241d;
+            --accent-muted: #66584c;
+            --text-main: #2b231d;
+            --text-muted: #6b5e53;
+            --border: #e3d7ca;
+            --shadow: 0 12px 32px rgba(74, 52, 36, 0.07);
         }
         [data-theme="dark"] {
-            --bg-main: #121c19;
-            --bg-card: #1a2924;
-            --primary: #48b88e;
-            --primary-light: #223831;
-            --primary-dark: #63d4a9;
-            --lavender-bg: #262133;
-            --lavender-text: #ebe6f7;
-            --lavender-muted: #bfb6d4;
-            --text-main: #e6f2ee;
-            --text-muted: #9eb5ad;
-            --border: #2a423a;
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --bg-main: #1a1613;
+            --bg-card: #241f1b;
+            --primary: #c99372;
+            --primary-light: #332a23;
+            --primary-dark: #e0b194;
+            --accent-bg: #2b241f;
+            --accent-text: #f3ece4;
+            --accent-muted: #bfb2a6;
+            --text-main: #f5efe8;
+            --text-muted: #b0a396;
+            --border: #3b3129;
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
-        body { font-family: 'Nunito', sans-serif; background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-        header { background-color: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 5%; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
-        .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 1150px; margin: 0 auto 14px auto; gap: 12px; }
-        .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.3rem; color: var(--primary); }
-        .logo-badge { background: var(--primary-light); padding: 6px 10px; border-radius: 12px; font-size: 1.15rem; }
-        .controls { display: flex; align-items: center; gap: 12px; }
-        .progress-wrapper { display: flex; align-items: center; gap: 10px; background: var(--primary-light); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); }
-        .progress-bar-bg { width: 85px; height: 8px; background: rgba(45, 138, 104, 0.2); border-radius: 10px; overflow: hidden; }
-        .progress-bar-fill { height: 100%; width: 13%; background: var(--primary); border-radius: 10px; transition: width 0.4s ease; }
-        .theme-btn { background: var(--primary-light); border: none; color: var(--primary-dark); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
-        nav { max-width: 1150px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-        .nav-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 8px 15px; border-radius: 12px; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; white-space: nowrap; }
-        .nav-btn:hover { background: var(--primary-light); color: var(--primary); }
-        .nav-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 4px 12px rgba(45, 138, 104, 0.25); }
-        main { flex: 1; max-width: 1000px; width: 92%; margin: 32px auto; }
-        .section-card { display: none; background: var(--bg-card); border-radius: 24px; padding: 38px; box-shadow: var(--shadow); border: 1px solid var(--border); animation: fadeSlideUp 0.4s ease; }
-        .section-card.active { display: block; }
-        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        .tag { display: inline-block; background: var(--primary-light); color: var(--primary-dark); padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; }
-        h1 { font-size: 2rem; font-weight: 800; margin-bottom: 14px; line-height: 1.25; }
-        h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; }
-        h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
-        p { color: var(--text-muted); font-size: 1.02rem; margin-bottom: 16px; }
-        .checklist-item { display: flex; align-items: flex-start; gap: 12px; background: var(--bg-main); padding: 15px 18px; border-radius: 14px; cursor: pointer; border: 1px solid var(--border); }
-        .checklist-item:hover { border-color: var(--primary); }
-        .btn-primary { background: var(--primary); color: #ffffff; border: none; padding: 12px 24px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.98rem; cursor: pointer; box-shadow: 0 6px 18px rgba(45, 138, 104, 0.22); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-        .btn-secondary { background: var(--primary-light); color: var(--primary-dark); border: none; padding: 12px 20px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
-        .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
-        .eval-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px 0; font-size: 0.94rem; }
-        .eval-table th, .eval-table td { padding: 13px 12px; border-bottom: 1px solid var(--border); text-align: center; }
-        .eval-table th:first-child, .eval-table td:first-child { text-align: left; font-weight: 700; color: var(--text-main); }
-        .eval-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 800; }
-        .eval-table input[type="radio"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
-        input[type="text"], textarea { width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-family: inherit; font-size: 0.96rem; }
-        footer { text-align: center; padding: 22px; color: var(--text-muted); font-size: 0.9rem; }
-        @media (max-width: 650px) { .section-card { padding: 22px; } h1 { font-size: 1.55rem; } .header-top { flex-direction: column; align-items: flex-start; } }
-    </style>
-</head>
-<body>
-    <header>
-        <div class="header-top">
-            <div class="logo"><span class="logo-badge">🌿</span><span>The Comparison Detox Lab</span></div>
-            <div class="controls">
-                <div class="progress-wrapper">
-                    <span>Progress: <span id="progress-text">13%</span></span>
-                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
-                </div>
-                <button class="theme-btn" id="theme-toggle" title="Switch theme">🌙</button>
-            </div>
-        </div>
-        <nav id="main-nav">
-            <button class="nav-btn active" data-target="home">Home</button>
-            <button class="nav-btn" data-target="intro">Introduction</button>
-            <button class="nav-btn" data-target="task">Task</button>
-            <button class="nav-btn" data-target="process">Process</button>
-            <button class="nav-btn" data-target="resources">Resources</button>
-            <button class="nav-btn" data-target="evaluation">Evaluation</button>
-            <button class="nav-btn" data-target="conclusion">Conclusion</button>
-            <button class="nav-btn" data-target="teacher">Teacher Page</button>
-        </nav>
-    </header>
-
-    <main>
-        <!-- HOME -->
-        <section id="home" class="section-card active">
-            <span class="tag">🌿 Welcome to the Lab</span>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px; align-items: center; margin-bottom: 30px;">
-                <div>
-                    <h1>You feel behind when you see other people’s achievements.</h1>
-                    <p>You wonder why your life doesn’t look as exciting as theirs.</p>
-                    <div style="background: var(--primary-light); border-left: 4px solid var(--primary); padding: 15px 18px; border-radius: 0 14px 14px 0; font-weight: 700; color: var(--primary-dark);">
-                        “You’re not alone. And you can change the way you experience social media.”
-                    </div>
-                </div>
-                <img src="https://unsplash.com" alt="Digital habits" style="width: 100%; height: 250px; object-fit: cover; border-radius: 18px;">
-            </div>
-
-            <h2>Purpose of The Comparison Detox Lab</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 30px;">
-                <div style="background: #f3effb; color: #2b233d; padding: 20px; border-radius: 18px; text-align: center;">
-                    <div style="font-size: 1.7rem; margin-bottom: 6px;">🧠</div>
-                    <h3>Understand</h3>
-                    <p style="font-size: 0.9rem; color: #4a415e; margin: 0;">Learn how social media comparison affects your thoughts and feelings.</p>
-                </div>
-                <div style="background: #eef4fb; color: #1e2d3d; padding: 20px; border-radius: 18px; text-align: center;">
-                    <div style="font-size: 1.7rem; margin-bottom: 6px;">🔍</div>
-                    <h3>Reflect</h3>
-        <!-- PROCESS -->
-        <section id="process" class="section-card">
-            <span class="tag">🧭 Process • Your Journey to a Healthier Feed</span>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: center; background: var(--lavender-bg); color: var(--lavender-text); border-radius: 20px; padding: 26px; margin-bottom: 24px;">
-                <div>
-                    <p style="font-size: 0.8rem; font-weight: 800; color: #6c5ce7; text-transform: uppercase; margin-bottom: 6px;">Your Personal Journey</p>
-                    <h1>Small steps. A healthier mindset.</h1>
-                    <p style="color: var(--lavender-muted); font-size: 0.98rem;">There is no need to change everything overnight. This journey helps you understand your social media habits and make small, meaningful changes at your own pace.</p>
-                </div>
-                <img src="https://unsplash.com" alt="Mindful workspace" style="width: 100%; height: 210px; object-fit: cover; border-radius: 16px;">
-            </div>
-
-            <div style="background: var(--bg-main); border-left: 4px solid var(--primary); padding: 16px 20px; border-radius: 0 14px 14px 0; margin-bottom: 28px;">
-                <p style="margin-bottom: 6px; font-weight: 700; color: var(--primary-dark);">“Change begins with awareness. Discover your habits, understand your triggers, and learn to respond to social media in a healthier way.”</p>
-                <span style="background: var(--primary-light); color: var(--primary-dark); padding: 3px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;">Bloom's Taxonomy: Analyze</span>
-            </div>
-
-            <h2>The Four Stages of the Process</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px;">
-                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 16px; padding: 18px;">
-                    <span style="font-size: 0.78rem; font-weight: 800; color: var(--primary);">Stage 1</span>
-                    <h3>🔍 Discover</h3>
-                    <p style="font-size: 0.88rem; margin: 0;">Become aware of your habits. Notice when, why, and how often you use social media.</p>
-                </div>
-                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 16px; padding: 18px;">
-                    <span style="font-size: 0.78rem; font-weight: 800; color: var(--primary);">Stage 2</span>
-                    <h3>💭 Reflect</h3>
-                    <p style="font-size: 0.88rem; margin: 0;">Understand your comparison triggers and explore which posts influence your emotions.</p>
-                </div>
-                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 16px; padding: 18px;">
-                    <span style="font-size: 0.78rem; font-weight: 800; color: var(--primary);">Stage 3</span>
-                    <h3>🔄 Reset</h3>
-                    <p style="font-size: 0.88rem; margin: 0;">Practice healthier responses and create a more supportive feed.</p>
-                </div>
-                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 16px; padding: 18px;">
-                    <span style="font-size: 0.78rem; font-weight: 800; color: var(--primary);">Stage 4</span>
-                    <h3>🌱 Grow</h3>
-                    <p style="font-size: 0.88rem; margin: 0;">Evaluate your progress and build habits that support your well-being.</p>
-                </div>
-            </div>
-
-            <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 28px;">
-                <h3>Where are you in your journey?</h3>
-                <p style="font-size: 0.94rem;">Choose the statement that best describes your experience:</p>
-                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
-                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showProcessTip('Suggested Starting Point: Stage 1 (Discover) & Day 1. Start by simply noticing when and why you open social media.')">
-                        <input type="radio" name="proc-stage" style="accent-color: var(--primary); margin-top: 4px;"><span>I am not sure how social media affects me.</span>
-                    </label>
-                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showProcessTip('Suggested Starting Point: Stage 2 (Reflect) & Day 2. Focus on identifying your top three comparison triggers.')">
-                        <input type="radio" name="proc-stage" style="accent-color: var(--primary); margin-top: 4px;"><span>I know I compare myself, but I don't understand why.</span>
-                    </label>
-                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showProcessTip('Suggested Starting Point: Stage 3 (Reset) & Days 3–5. Curate your feed and practice challenging comparison thoughts.')">
-                        <input type="radio" name="proc-stage" style="accent-color: var(--primary); margin-top: 4px;"><span>I know my triggers and want to change my habits.</span>
-                    </label>
-                    <label class="checklist-item" style="background: var(--bg-card);" onclick="showProcessTip('Suggested Starting Point: Stage 4 (Grow) & Days 6–7. Celebrate your progress and build your Personal Reset Plan.')">
-                        <input type="radio" name="proc-stage" style="accent-color: var(--primary); margin-top: 4px;"><span>I have tried some strategies and want to maintain my progress.</span>
-                    </label>
-                </div>
-                <div id="process-tip-msg" style="display: none; background: var(--primary-light); color: var(--primary-dark); padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.94rem;"></div>
-            </div>
-
-            <div class="card-footer">
-                <button class="btn-secondary" onclick="goToSection('task')">← Back to Task</button>
-                <button class="btn-primary" onclick="goToSection('resources')">Next: Resources →</button>
-            </div>
-        </section>
-
-        <!-- RESOURCES -->
-        <section id="resources" class="section-card">
-            <span class="tag">📚 Resources & References</span>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: center; background: var(--lavender-bg); color: var(--lavender-text); border-radius: 20px; padding: 26px; margin-bottom: 26px;">
-                <div>
-                    <p style="font-size: 0.8rem; font-weight: 800; color: #6c5ce7; text-transform: uppercase; margin-bottom: 6px;">Evidence-Based Foundation</p>
-                    <h1>Resources & References</h1>
-                    <p style="color: var(--lavender-muted); font-size: 0.96rem; margin: 0;">The Comparison Detox Lab website was developed using research and educational resources about social comparison, social media, self-esteem, and digital well-being.</p>
-                </div>
-                <img src="https://unsplash.com" alt="Research books and notes" style="width: 100%; height: 200px; object-fit: cover; border-radius: 16px;">
-            </div>
-
-            <h3 style="color: var(--primary);">🔬 Research on Social Comparison and Social Media</h3>
-            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 16px;">
-                    <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 8px;">Festinger, L. (1954). A theory of social comparison processes. <em>Human Relations</em>, 7(2), 117–140.</p>
-                    <a href="https://doi.org" target="_blank" style="color: var(--primary-dark); font-weight: 700; font-size: 0.86rem;">🔗 https://doi.org</a>
-                </div>
-                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 16px;">
-                    <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 8px;">Vogel, E. A., Rose, J. P., Roberts, L. R., & Eckles, K. (2014). Social comparison, social media, and self-esteem. <em>Psychology of Popular Media Culture</em>, 3(4), 206–222.</p>
-                    <a href="https://doi.org" target="_blank" style="color: var(--primary-dark); font-weight: 700; font-size: 0.86rem;">🔗 https://doi.org</a>
-                </div>
-            </div>
-
-            <h3 style="color: var(--primary);">🌿 Digital Well-Being and Healthy Social Media Use</h3>
-            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-                <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 16px;">
-                    <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 8px;">American Psychological Association. (2023). <em>Health advisory on social media use in adolescence</em>.</p>
-                    <a href="https://apa.org" target="_blank" style="color: var(--primary-dark); font-weight: 700; font-size: 0.86rem;">🔗 View APA Advisory</a>
-                </div>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(74, 52, 36, 0.04);
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1120px;
+            margin: 0 auto 14px auto;
+            gap: 12px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+        }
+        .logo-badge {
+            background: var(--primary-light);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+        }
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .progress-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-light);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .progress-bar-bg {
+            width: 90px;
+            height: 8px;
+            background: rgba(139, 90, 60, 0.18);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 13%;
+            background: var(--primary);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+        .theme-btn {
+            background: var(--primary-light);
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-btn:hover {
+            border-color: var(--primary);
+        }
+        nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .nav-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        .nav-btn.active {
+            background: var(--primary);
+            color: #fffdf9;
+            box-shadow: 0 4px 12px rgba(139, 90, 60, 0.25);
+        }
+        main {
+            flex: 1;
+            max-width: 1000px;
+            width: 92%;
+            margin: 32px auto;
+        }
+        .section-card {
+            display: none;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            animation: fadeSlideUp 0.35s ease;
+        }
+        .section-card.active {
+            display: block;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 5px 14px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            line-height: 1.25;
+            color: var(--text-main);
+        }
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+        p {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            margin-bottom: 16px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: var(--bg-main);
+            padding: 15px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            font-weight: 500;
+        }
+        .checklist-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fffdf9;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.96rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(139, 90, 60, 0.22);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            border-color: var(--primary);
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 34px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .eval-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px 0;
+            font-size: 0.94rem;
+        }
+        .eval-table th, .eval-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+        .eval-table th:first-child, .eval-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .eval-table th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .eval-table input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.96rem;
+            margin-top: 6px;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg-card);
+        }
+        footer {
+            text-align: center;
