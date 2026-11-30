@@ -6,12 +6,14 @@
     <title>The Comparison Detox Lab — WebQuest</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #FFFFFF;
             --hero-bg: linear-gradient(135deg, #FAF0EB 0%, #F5F2F8 60%, #EEF6F5 100%);
             --surface: #F8F9FB;
+            --lavender: #F4F0FA;
+            --lavender-ink: #2A2536;
             --ink: #14151A;
             --muted: #5A6072;
             --teal: #2D8B7E;
@@ -49,7 +51,7 @@
         .btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); }
         .btn-outline { background: #FFF; color: var(--ink); border: 1px solid var(--border); padding: 13px 24px; border-radius: 99px; font: 700 0.92rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: 0.2s; }
         .btn-outline:hover { border-color: var(--ink); }
-        .stats-strip { max-width: 900px; margin: 44px auto 0; text-align: center; padding: 0 5%; }
+                .stats-strip { max-width: 900px; margin: 44px auto 0; text-align: center; padding: 0 5%; }
         .stats-grid { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; margin-top: 28px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
         .stat-item { display: flex; align-items: center; gap: 12px; text-align: left; }
         .stat-num { font-size: 2rem; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
@@ -60,6 +62,13 @@
         .card:hover { border-color: var(--teal); background: #FFF; box-shadow: 0 10px 28px rgba(20, 21, 26, 0.05); }
         .card-teal { background: var(--teal); color: #FFF; border: none; }
         .card-teal p, .card-teal h3 { color: #FFF; }
+        .split-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; align-items: stretch; margin-bottom: 32px; }
+        .photo-frame { border-radius: 22px; overflow: hidden; min-height: 270px; background: #E9ECEF; border: 1px solid var(--border); }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .lavender-box { background: var(--lavender); color: var(--lavender-ink); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; justify-content: center; }
+        .lavender-kicker { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; color: #6B5B8C; text-transform: uppercase; margin-bottom: 10px; }
+        .lavender-box h1, .lavender-box h2 { color: #14151A; margin-bottom: 14px; }
+        .lavender-box p { color: #3E3A4B; }
         .opt { display: flex; align-items: flex-start; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 14px; margin-bottom: 10px; cursor: pointer; font-weight: 600; font-size: 0.95rem; }
         .opt:hover { border-color: var(--orange); background: var(--orange-soft); }
         .opt input { accent-color: var(--orange); width: 18px; height: 18px; margin-top: 2px; }
@@ -70,6 +79,11 @@
         th { background: var(--surface); }
         td input { accent-color: var(--teal); width: 18px; height: 18px; cursor: pointer; }
         input[type="text"], textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; font: 500 0.95rem 'Plus Jakarta Sans', sans-serif; margin-top: 6px; background: var(--surface); }
+        .cert-stage { margin-top: 28px; background: #F2EFE9; padding: 24px; border-radius: 22px; border: 1px solid var(--border); }
+        .cert-preview { background: #FCFBF8; border: 2px solid #B89356; outline: 6px solid #FCFBF8; box-shadow: 0 0 0 8px #2D8B7E, 0 16px 36px rgba(20,21,26,0.12); padding: 36px 28px; text-align: center; border-radius: 4px; max-width: 720px; margin: 20px auto 0; position: relative; }
+        .cert-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.7rem, 3.5vw, 2.35rem); font-weight: 700; letter-spacing: 0.06em; color: #14151A; text-transform: uppercase; margin: 8px 0 4px; }
+        .cert-name { font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 5vw, 3.2rem); color: #2D8B7E; margin: 14px 0; min-height: 54px; border-bottom: 1px solid #D6CFC2; display: inline-block; padding: 0 28px; }
+        .cert-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 26px; padding-top: 12px; font-size: 0.82rem; color: var(--muted); gap: 12px; }
         .footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
         footer { text-align: center; padding: 28px; background: var(--surface); border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
     </style>
@@ -118,7 +132,7 @@
                         <rect x="180" y="122" width="155" height="13" rx="6.5" fill="#14151A"/>
                         <rect x="180" y="146" width="115" height="10" rx="5" fill="#9AA0B2"/>
                         <rect x="105" y="195" width="240" height="42" rx="12" fill="#F8F9FB"/>
-                                                <text x="225" y="221" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#2D8B7E">✓ Real Life > Highlight Reel</text>
+                        <text x="225" y="221" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#2D8B7E">✓ Real Life > Highlight Reel</text>
                     </svg>
                 </div>
             </div>
@@ -142,21 +156,34 @@
             </div>
         </div>
     </section>
-
     <section id="intro" class="page"><div class="container">
         <span class="pill-tag">📖 Introduction</span>
-        <h1>Why do we compare ourselves to others?</h1>
-        <p>Have you ever scrolled through social media and started feeling that everyone else is more successful, attractive, or happier than you? Let's explore why this happens.</p>
+        <div class="split-hero">
+            <div class="photo-frame">
+                <img src="https://pexels.com" 
+                     alt="Young woman holding phone looking out the window"
+                     onerror="this.style.display='none';this.parentElement.innerHTML='<svg viewBox=\'0 0 400 300\' width=\'100%\' height=\'100%\'><rect width=\'400\' height=\'300\' fill=\'#E5E9F0\'/><rect x=\'40\' y=\'30\' width=\'120\' height=\'240\' fill=\'#F8FAFC\' stroke=\'#CBD5E1\' stroke-width=\'2\'/><line x1=\'40\' y1=\'70\' x2=\'160\' y2=\'70\' stroke=\'#CBD5E1\'/><line x1=\'40\' y1=\'110\' x2=\'160\' y2=\'110\' stroke=\'#CBD5E1\'/><line x1=\'40\' y1=\'150\' x2=\'160\' y2=\'150\' stroke=\'#CBD5E1\'/><circle cx=\'265\' cy=\'115\' r=\'34\' fill=\'#334155\'/><path d=\'M205 270 C205 200 325 200 325 270\' fill=\'#FFFFFF\'/><rect x=\'245\' y=\'210\' width=\'42\' height=\'26\' rx=\'6\' fill=\'#1E293B\'/></svg>';">
+            </div>
+            <div class="lavender-box">
+                <span class="lavender-kicker">WELCOME TO THE COMPARISON DETOX LAB</span>
+                <h1>Why do we compare ourselves to others?</h1>
+                <p>Have you ever scrolled through social media and started feeling that everyone else is more successful, attractive, or happier than you?</p>
+                <p style="margin-bottom:0;">You're not alone. Let's explore why this happens and how you can develop a healthier relationship with social media.</p>
+            </div>
+        </div>
+
         <div class="card" style="margin:24px 0;background:var(--orange-soft);border-color:var(--orange);">
             <h3>💡 The “Highlight Reel” Effect</h3>
             <p style="margin:0;color:var(--ink);">Social media shows only the most curated moments of other people's lives. Remember: <strong>You are comparing your behind-the-scenes to someone else's highlight reel.</strong></p>
         </div>
-        <h2>What Will You Learn? (Bloom's Taxonomy)</h2>
+
+        <h2>What Will You Learn?</h2>
         <div class="cards-3">
             <div class="card"><h3>1. Identify</h3><p style="margin:0;font-size:0.92rem;">Common social media comparison triggers.</p></div>
             <div class="card"><h3>2. Explain</h3><p style="margin:0;font-size:0.92rem;">How idealized content affects self-perception.</p></div>
             <div class="card"><h3>3. Analyze</h3><p style="margin:0;font-size:0.92rem;">How social posts influence your emotions.</p></div>
         </div>
+
         <h2>Reflect on Your Experience</h2>
         <p>Which type of content makes you compare yourself most often?</p>
         <label class="opt" onclick="tip('fb1','Filters, lighting, and posing create unrealistic standards. Real beauty includes unedited moments.')"><input type="radio" name="r1"><span>Appearance, beauty, or body image</span></label>
@@ -171,10 +198,33 @@
         <span class="pill-tag">📋 Task • Your Mission</span>
         <h1>Design Your Social Media Reset Plan</h1>
         <p>Investigate how social comparison affects your mood and create a practical strategy to regain control over your digital environment.</p>
-        <div class="cards-3">
+        <div class="cards-3" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
             <div class="card"><span class="pill-tag">Part 1</span><h3>Audit Your Feed</h3><p style="margin:0;font-size:0.92rem;">Track emotional reactions during scrolling and name 3 triggers.</p></div>
             <div class="card"><span class="pill-tag">Part 2</span><h3>Curate & Reframe</h3><p style="margin:0;font-size:0.92rem;">Mute accounts that lower self-esteem and follow inspiring creators.</p></div>
             <div class="card"><span class="pill-tag">Part 3</span><h3>7-Day Action Plan</h3><p style="margin:0;font-size:0.92rem;">Set concrete screen-free hours and mindful scrolling rules.</p></div>
+            <div class="card" style="background:var(--lavender);border-color:#DFD6EE;padding:18px;">
+                <svg viewBox="0 0 320 150" width="100%" style="border-radius:12px;margin-bottom:12px;display:block;">
+                    <rect width="320" height="150" rx="12" fill="#EBF4E3"/>
+                    <rect x="28" y="22" width="175" height="102" rx="8" fill="#14151A"/>
+                    <rect x="34" y="28" width="163" height="88" rx="4" fill="#FCFDFB"/>
+                    <rect x="42" y="36" width="90" height="10" rx="3" fill="#2D8B7E"/>
+                    <rect x="42" y="52" width="130" height="6" rx="3" fill="#94A3B8"/>
+                    <rect x="42" y="64" width="46" height="44" rx="5" fill="#FDE68A"/>
+                    <rect x="94" y="64" width="46" height="44" rx="5" fill="#FED7AA"/>
+                    <rect x="146" y="64" width="44" height="44" rx="5" fill="#BBF7D0"/>
+                    <rect x="16" y="124" width="200" height="6" rx="3" fill="#475569"/>
+                    <rect x="225" y="24" width="66" height="108" rx="12" fill="#14151A"/>
+                    <rect x="229" y="28" width="58" height="100" rx="9" fill="#FCFDFB"/>
+                    <rect x="236" y="38" width="44" height="8" rx="3" fill="#EA6A32"/>
+                    <rect x="236" y="52" width="44" height="24" rx="4" fill="#EBF4E3"/>
+                    <rect x="236" y="82" width="44" height="36" rx="4" fill="#F4F0FA"/>
+                </svg>
+                <span class="pill-tag" style="margin-bottom:8px;">Part 4</span>
+                <span class="lavender-kicker" style="display:block;margin-bottom:4px;">YOUR PERSONAL CHALLENGE</span>
+                <h3 style="color:#14151A;">7 Days to a Healthier Feed</h3>
+                <p style="font-size:0.88rem;color:#3E3A4B;margin-bottom:8px;">Small daily actions to help you recognize comparison, build self-acceptance, and feel more in control of your social media habits.</p>
+                <p style="font-size:0.86rem;color:#3E3A4B;margin:0;font-weight:600;">No need to delete your apps. Just take one small step each day.</p>
+            </div>
         </div>
         <h2>Readiness Checklist</h2>
         <label class="opt"><input type="checkbox"><span>I understand upward vs. downward social comparison.</span></label>
@@ -182,7 +232,7 @@
         <label class="opt"><input type="checkbox"><span>I am ready to build my 7-Day Digital Reset Plan.</span></label>
         <div class="footer-nav"><button class="btn-outline" onclick="go('intro')">← Introduction</button><button class="btn-teal" onclick="go('process')">Next: Process →</button></div>
     </div></section>
-        <section id="process" class="page"><div class="container">
+    <section id="process" class="page"><div class="container">
         <span class="pill-tag">🧭 Process • 4 Stages</span>
         <h1>Small steps. A healthier mindset.</h1>
         <p>Change begins with awareness. Discover your habits, understand your triggers, and respond to social media in a healthier way.</p>
@@ -230,19 +280,98 @@
         </div>
         <div class="footer-nav"><button class="btn-outline" onclick="go('resources')">← Resources</button><button class="btn-teal" onclick="go('conclusion')">Next: Conclusion →</button></div>
     </div></section>
-
     <section id="conclusion" class="page"><div class="container">
-        <span class="pill-tag">🎓 Conclusion</span>
-        <h1>Sign Your Digital Commitment</h1>
-        <p>You have explored why social comparison happens and built a roadmap for healthier habits. Write your #1 habit commitment below:</p>
-        <div class="card">
-            <label style="font-weight:700;font-size:0.9rem;">Your Name</label>
-            <input type="text" id="cname" placeholder="Enter your name...">
-            <label style="font-weight:700;font-size:0.9rem;display:block;margin-top:14px;">My #1 Digital Habit Commitment</label>
-            <textarea id="ctext" rows="3" placeholder="e.g., I will mute accounts that trigger comparison and stop scrolling 1 hour before bed..."></textarea>
-            <button class="btn-teal" style="margin-top:16px;" onclick="pledge()">Save Commitment</button>
-            <div id="cout" class="tip-box"></div>
+        <span class="pill-tag">🎓 Conclusion • Your Life, Your Timeline</span>
+        <h1>Your Life, Your Timeline</h1>
+
+        <div class="split-hero" style="margin-top:20px;">
+            <div class="photo-frame" style="min-height:260px;">
+                <svg viewBox="0 0 500 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://w3.org">
+                    <defs>
+                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="55%" stop-color="#FDBA74"/>
+                            <stop offset="100%" stop-color="#E0E7FF"/>
+                        </linearGradient>
+                        <linearGradient id="hill1" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#4D7C5D"/>
+                            <stop offset="100%" stop-color="#2D5A43"/>
+                        </linearGradient>
+                        <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#6B9E78"/>
+                            <stop offset="100%" stop-color="#3B6E52"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="500" height="320" fill="url(#sky)"/>
+                    <circle cx="380" cy="85" r="46" fill="#FFFBEB" opacity="0.9"/>
+                    <circle cx="380" cy="85" r="68" fill="#FEF3C7" opacity="0.4"/>
+                    <path d="M0 155 Q130 110 270 150 T500 135 L500 320 L0 320 Z" fill="url(#hill1)"/>
+                    <path d="M0 190 Q180 140 340 195 T500 175 L500 320 L0 320 Z" fill="url(#hill2)"/>
+                    <path d="M210 320 C225 255 280 235 255 190 C238 160 275 148 295 142 C282 150 255 162 272 190 C302 238 258 265 265 320 Z" fill="#F3EFE6"/>
+                    <circle cx="110" cy="245" r="5" fill="#F472B6"/><circle cx="135" cy="265" r="4" fill="#FBBF24"/>
+                    <circle cx="165" cy="235" r="5" fill="#C084FC"/><circle cx="340" cy="250" r="5" fill="#FB923C"/>
+                    <circle cx="375" cy="275" r="4" fill="#F472B6"/><circle cx="410" cy="235" r="5" fill="#FBBF24"/>
+                    <circle cx="80" cy="280" r="4" fill="#A78BFA"/><circle cx="315" cy="285" r="4" fill="#FDE047"/>
+                </svg>
+            </div>
+            <div class="lavender-box">
+                <span class="lavender-kicker">YOUR JOURNEY DOESN'T END HERE</span>
+                <h2>You don't need to catch up. You are living your own life.</h2>
+                <p>Your journey is not a race, and your worth is not measured by someone else's achievements, appearance, or lifestyle.</p>
+                <p>You have learned to recognize comparison, question what you see online, and make choices that support your well-being.</p>
+                <p style="margin-bottom:0;font-weight:700;color:#14151A;">Main message: Your life is not behind. Your journey is your own.</p>
+            </div>
         </div>
+
+        <div class="cert-stage">
+            <span class="pill-tag" style="background:var(--teal);">🏆 Official Completion Certificate</span>
+            <h2>Claim Your Certificate of Achievement</h2>
+            <p style="margin-bottom:14px;">Enter your first and last name below to personalize your official certificate and download it as an image.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:600px;">
+                <div>
+                    <label style="font-weight:700;font-size:0.85rem;">First Name</label>
+                    <input type="text" id="cert-fn" placeholder="e.g., Feruza" oninput="updateCert()">
+                </div>
+                <div>
+                    <label style="font-weight:700;font-size:0.85rem;">Last Name</label>
+                    <input type="text" id="cert-ln" placeholder="e.g., Karimova" oninput="updateCert()">
+                </div>
+            </div>
+
+            <div class="cert-preview" id="cert-card">
+                <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.16em;color:#2D8B7E;text-transform:uppercase;">DETOXLAB • DIGITAL WELL-BEING INITIATIVE</div>
+                <div class="cert-title">Certificate of Achievement</div>
+                <div style="font-size:0.9rem;color:#5A6072;margin-top:6px;">This proudly certifies that</div>
+                <div class="cert-name" id="cert-fullname">Your Full Name</div>
+                <p style="max-width:520px;margin:6px auto 0;font-size:0.92rem;color:#2A2536;">
+                    has successfully completed <strong>The Comparison Detox Lab</strong> interactive WebQuest and the <em>7 Days to a Healthier Feed</em> mindfulness challenge.
+                </p>
+                <div class="cert-foot">
+                    <div style="text-align:left;">
+                        <div style="font-family:'Great Vibes',cursive;font-size:1.5rem;color:#14151A;">Detox Lab Team</div>
+                        <div style="border-top:1px solid #B89356;padding-top:3px;font-size:0.72rem;font-weight:700;text-transform:uppercase;">Program Director</div>
+                    </div>
+                    <div>
+                        <svg width="58" height="58" viewBox="0 0 80 80">
+                            <circle cx="40" cy="36" r="24" fill="#2D8B7E" stroke="#B89356" stroke-width="3"/>
+                            <circle cx="40" cy="36" r="18" fill="none" stroke="#FCFBF8" stroke-width="1.2" stroke-dasharray="3 2"/>
+                            <path d="M31 56 L26 74 L36 68 L40 74 L40 58 Z" fill="#B89356"/>
+                            <path d="M49 56 L54 74 L44 68 L40 74 L40 58 Z" fill="#9A763B"/>
+                            <text x="40" y="40" text-anchor="middle" fill="#FFF" font-size="10" font-weight="bold" font-family="sans-serif">VERIFIED</text>
+                        </svg>
+                    </div>
+                    <div style="text-align:right;">
+                        <div id="cert-date" style="font-weight:700;color:#14151A;font-size:0.88rem;"></div>
+                        <div style="border-top:1px solid #B89356;padding-top:3px;font-size:0.72rem;font-weight:700;text-transform:uppercase;">Date Issued</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align:center;margin-top:22px;">
+                <button class="btn-teal" onclick="downloadCert()">⬇ Download Official Certificate (PNG)</button>
+            </div>
+        </div>
+
         <div class="footer-nav"><button class="btn-outline" onclick="go('evaluation')">← Evaluation</button><button class="btn-teal" onclick="go('teacher')">Teacher Page →</button></div>
     </div></section>
 
@@ -252,7 +381,7 @@
         <p>Designed for high school and university learners (ages 15–22) studying Media Literacy, Psychology, Digital Citizenship, or ESL/EFL.</p>
         <div class="cards-3">
             <div class="card"><span class="pill-tag" style="background:var(--teal);">90 Min</span><h3>Duration</h3><p style="margin:0;font-size:0.92rem;">Two 45-minute class periods or a 1-week independent project.</p></div>
-            <div class="card"><span class="pill-tag" style="background:var(--teal);">Bloom's</span><h3>Cognitive Levels</h3><p style="margin:0;font-size:0.92rem;">Remember, Understand, Analyze, Evaluate, and Create.</p></div>
+            <div class="card"><span class="pill-tag" style="background:var(--teal);">7 Days</span><h3>Challenge Format</h3><p style="margin:0;font-size:0.92rem;">Guided daily reflection and feed curation activities.</p></div>
             <div class="card"><span class="pill-tag" style="background:var(--teal);">ISTE</span><h3>Standards</h3><p style="margin:0;font-size:0.92rem;">Digital Citizen & Knowledge Constructor alignment.</p></div>
         </div>
         <div class="footer-nav"><button class="btn-outline" onclick="go('conclusion')">← Conclusion</button><button class="btn-teal" onclick="go('home')">Return Home ⌂</button></div>
@@ -278,19 +407,114 @@
         function score() {
             let s = 0;
             for (let i = 1; i <= 4; i++) { const v = document.querySelector(`input[name="e${i}"]:checked`); if (v) s += +v.value; }
-                        document.getElementById('sc').textContent = s;
+            document.getElementById('sc').textContent = s;
             document.getElementById('sc-txt').textContent = s === 0 ? 'Select ratings above.' : s <= 7 ? 'Good start! Review the Process stages.' : s <= 12 ? 'Great reflection and solid reset plan!' : 'Exemplary mastery of mindful digital habits!';
         }
-        function pledge() {
-            const n = document.getElementById('cname').value.trim() || 'Student';
-            const t = document.getElementById('ctext').value.trim();
-            const o = document.getElementById('cout');
-            o.style.display = 'block';
-            o.textContent = t ? `✓ Signed by ${n}: "${t}"` : 'Please write your commitment first.';
+
+        const todayStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('cert-date').textContent = todayStr;
+
+        function updateCert() {
+            const fn = document.getElementById('cert-fn').value.trim();
+            const ln = document.getElementById('cert-ln').value.trim();
+            const full = [fn, ln].filter(Boolean).join(' ') || 'Your Full Name';
+            document.getElementById('cert-fullname').textContent = full;
+        }
+
+        function downloadCert() {
+            const fn = document.getElementById('cert-fn').value.trim();
+            const ln = document.getElementById('cert-ln').value.trim();
+            const fullName = [fn, ln].filter(Boolean).join(' ') || 'Participant';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1600;
+            canvas.height = 1130;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#FCFBF8';
+            ctx.fillRect(0, 0, 1600, 1130);
+
+            ctx.strokeStyle = '#2D8B7E';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(45, 45, 1510, 1040);
+
+            ctx.strokeStyle = '#B89356';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(72, 72, 1456, 986);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#2D8B7E';
+            ctx.font = 'bold 24px sans-serif';
+            ctx.fillText('DETOXLAB  •  DIGITAL WELL-BEING INITIATIVE', 800, 175);
+
+            ctx.fillStyle = '#14151A';
+            ctx.font = 'bold 74px Georgia, serif';
+            ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 800, 285);
+
+            ctx.fillStyle = '#5A6072';
+            ctx.font = 'italic 30px Georgia, serif';
+            ctx.fillText('This proudly certifies that', 800, 380);
+
+            ctx.fillStyle = '#2D8B7E';
+            ctx.font = 'italic 96px Georgia, serif';
+            ctx.fillText(fullName, 800, 505);
+
+            ctx.strokeStyle = '#D6CFC2';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(380, 535);
+            ctx.lineTo(1220, 535);
+            ctx.stroke();
+
+            ctx.fillStyle = '#2A2536';
+            ctx.font = '28px sans-serif';
+            ctx.fillText('has successfully completed The Comparison Detox Lab interactive WebQuest', 800, 620);
+            ctx.fillText('and the "7 Days to a Healthier Feed" mindfulness challenge.', 800, 668);
+
+            ctx.fillStyle = '#B89356';
+            ctx.beginPath();
+            ctx.moveTo(775, 865); ctx.lineTo(755, 965); ctx.lineTo(790, 938); ctx.lineTo(800, 965); ctx.lineTo(800, 870);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(825, 865); ctx.lineTo(845, 965); ctx.lineTo(810, 938); ctx.lineTo(800, 965); ctx.lineTo(800, 870);
+            ctx.fill();
+
+            ctx.fillStyle = '#2D8B7E';
+            ctx.beginPath();
+            ctx.arc(800, 825, 68, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#B89356';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('VERIFIED', 800, 832);
+
+            ctx.fillStyle = '#14151A';
+            ctx.font = 'italic 38px Georgia, serif';
+            ctx.fillText('Detox Lab Team', 340, 865);
+            ctx.strokeStyle = '#B89356';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(190, 885); ctx.lineTo(490, 885); ctx.stroke();
+            ctx.fillStyle = '#5A6072';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('PROGRAM DIRECTOR', 340, 918);
+
+            ctx.fillStyle = '#14151A';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText(todayStr, 1260, 865);
+            ctx.beginPath(); ctx.moveTo(1110, 885); ctx.lineTo(1410, 885); ctx.stroke();
+            ctx.fillStyle = '#5A6072';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('DATE ISSUED', 1260, 918);
+
+            const link = document.createElement('a');
+            link.download = `Certificate_${fullName.replace(/\s+/g, '_')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
         }
     </script>
 </body>
 </html>
-
-
 
